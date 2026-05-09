@@ -1,0 +1,220 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+
+PS C:\Users\prash\Downloads\mongosh-2.8.2-win32-x64\mongosh-2.8.2-win32-x64\bin> ./mongosh "mongodb+srv://cluster0.hibauke.mongodb.net/" --apiVersion 1 --username Swapnil
+Enter password: **********
+Current Mongosh Log ID: 69fec94bb29310e7703682d0
+Connecting to:          mongodb+srv://<credentials>@cluster0.hibauke.mongodb.net/?appName=mongosh+2.8.2
+Using MongoDB:          8.0.23 (API Version 1)
+Using Mongosh:          2.8.2
+mongosh 2.8.3 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+Atlas atlas-dorq3b-shard-0 [primary] test> show dbs
+ecommerce    8.00 KiB
+admin      348.00 KiB
+local       41.38 GiB
+Atlas atlas-dorq3b-shard-0 [primary] test> use ecommerce
+switched to db ecommerce
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> show collections
+orders
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> db.insertMany([[
+|   { "order_id": "ORD001", "customer": "Alice", "city": "Mumbai",
+|     "category": "Electronics", "product": "Laptop", "quantity": 1,
+|     "price": 75000, "status": "delivered", "date": "2024-01-15" },
+|   { "order_id": "ORD002", "customer": "Bob", "city": "Delhi",
+|     "category": "Clothing", "product": "Jacket", "quantity": 3,
+|     "price": 4500, "status": "pending", "date": "2024-02-20" },
+|   { "order_id": "ORD003", "customer": "Carol", "city": "Mumbai",
+|     "category": "Electronics", "product": "Phone", "quantity": 2,
+|     "price": 25000, "status": "delivered", "date": "2024-03-10" },
+|   { "order_id": "ORD004", "customer": "Dave", "city": "Pune",
+|     "category": "Books", "product": "Big Data Guide", "quantity": 5,
+|     "price": 800, "status": "shipped", "date": "2024-03-25" },
+|   { "order_id": "ORD005", "customer": "Eve", "city": "Delhi",
+|     "category": "Electronics", "product": "Tablet", "quantity": 1,
+|     "price": 35000, "status": "delivered", "date": "2024-04-05" }
+| ])
+Uncaught:
+SyntaxError: Unexpected token, expected "," (17:1)
+
+  15 |     "category": "Electronics", "product": "Tablet", "quantity": 1,
+  16 |     "price": 35000, "status": "delivered", "date": "2024-04-05" }
+> 17 | ])
+     |  ^
+  18 |
+
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> db.orders.insertMany([[
+|   { "order_id": "ORD001", "customer": "Alice", "city": "Mumbai",
+|     "category": "Electronics", "product": "Laptop", "quantity": 1,
+|     "price": 75000, "status": "delivered", "date": "2024-01-15" },
+|   { "order_id": "ORD002", "customer": "Bob", "city": "Delhi",
+|     "category": "Clothing", "product": "Jacket", "quantity": 3,
+|     "price": 4500, "status": "pending", "date": "2024-02-20" },
+|   { "order_id": "ORD003", "customer": "Carol", "city": "Mumbai",
+|     "category": "Electronics", "product": "Phone", "quantity": 2,
+|     "price": 25000, "status": "delivered", "date": "2024-03-10" },
+|   { "order_id": "ORD004", "customer": "Dave", "city": "Pune",
+|     "category": "Books", "product": "Big Data Guide", "quantity": 5,
+|     "price": 800, "status": "shipped", "date": "2024-03-25" },
+|   { "order_id": "ORD005", "customer": "Eve", "city": "Delhi",
+|     "category": "Electronics", "product": "Tablet", "quantity": 1,
+|     "price": 35000, "status": "delivered", "date": "2024-04-05" }
+| ])
+Uncaught:
+SyntaxError: Unexpected token, expected "," (17:1)
+
+  15 |     "category": "Electronics", "product": "Tablet", "quantity": 1,
+  16 |     "price": 35000, "status": "delivered", "date": "2024-04-05" }
+> 17 | ])
+     |  ^
+  18 |
+
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> db.orders.insertMany([
+|   { "order_id": "ORD001", "customer": "Alice", "city": "Mumbai",
+|     "category": "Electronics", "product": "Laptop", "quantity": 1,
+|     "price": 75000, "status": "delivered", "date": "2024-01-15" },
+|   { "order_id": "ORD002", "customer": "Bob", "city": "Delhi",
+|     "category": "Clothing", "product": "Jacket", "quantity": 3,
+|     "price": 4500, "status": "pending", "date": "2024-02-20" },
+|   { "order_id": "ORD003", "customer": "Carol", "city": "Mumbai",
+|     "category": "Electronics", "product": "Phone", "quantity": 2,
+|     "price": 25000, "status": "delivered", "date": "2024-03-10" },
+|   { "order_id": "ORD004", "customer": "Dave", "city": "Pune",
+|     "category": "Books", "product": "Big Data Guide", "quantity": 5,
+|     "price": 800, "status": "shipped", "date": "2024-03-25" },
+|   { "order_id": "ORD005", "customer": "Eve", "city": "Delhi",
+|     "category": "Electronics", "product": "Tablet", "quantity": 1,
+|     "price": 35000, "status": "delivered", "date": "2024-04-05" }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69fec9d4b29310e7703682d1'),
+    '1': ObjectId('69fec9d4b29310e7703682d2'),
+    '2': ObjectId('69fec9d4b29310e7703682d3'),
+    '3': ObjectId('69fec9d4b29310e7703682d4'),
+    '4': ObjectId('69fec9d4b29310e7703682d5')
+  }
+}
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> db.orders.find({ status: "delivered" })
+[
+  {
+    _id: ObjectId('69fec9d4b29310e7703682d1'),
+    order_id: 'ORD001',
+    customer: 'Alice',
+    city: 'Mumbai',
+    category: 'Electronics',
+    product: 'Laptop',
+    quantity: 1,
+    price: 75000,
+    status: 'delivered',
+    date: '2024-01-15'
+  },
+  {
+    _id: ObjectId('69fec9d4b29310e7703682d3'),
+    order_id: 'ORD003',
+    customer: 'Carol',
+    city: 'Mumbai',
+    category: 'Electronics',
+    product: 'Phone',
+    quantity: 2,
+    price: 25000,
+    status: 'delivered',
+    date: '2024-03-10'
+  },
+  {
+    _id: ObjectId('69fec9d4b29310e7703682d5'),
+    order_id: 'ORD005',
+    customer: 'Eve',
+    city: 'Delhi',
+    category: 'Electronics',
+    product: 'Tablet',
+    quantity: 1,
+    price: 35000,
+    status: 'delivered',
+    date: '2024-04-05'
+  }
+]
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> db.orders.updateOne(
+|   { order_id: "ORD002" },
+|   { $set: { status: "shipped" } }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> db.orders.insertOne({
+|   "order_id": "ORD006",
+|   "customer": "Frank",
+|   "city": "Bangalore",
+|   "category": "Furniture",
+|   "product": "Office Chair",
+|   "quantity": 2,
+|   "price": 12000,
+|   "status": "pending",
+|   "date": "2024-05-01"
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('69fecaf8b29310e7703682d6')
+}
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> db.orders.deleteOne({ order_id: "ORD004" })
+{ acknowledged: true, deletedCount: 1 }
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> db.orders.aggregate([
+|   {
+|     $group: {
+|       _id: "$category",
+|       total_revenue: {
+|         $sum: {
+|           $multiply: ["$price", "$quantity"]
+|         }
+|       }
+|     }
+|   },
+|   {
+|     $sort: {
+|       total_revenue: -1
+|     }
+|   }
+| ])
+[
+  { _id: 'Electronics', total_revenue: 160000 },
+  { _id: 'Furniture', total_revenue: 24000 },
+  { _id: 'Clothing', total_revenue: 13500 }
+]
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> db.orders.aggregate([
+|   {
+|     $group: {
+|       _id: "$city",
+|       total_orders: { $sum: 1 },
+|       average_order_price: { $avg: "$price" }
+|     }
+|   }
+| ])
+[
+  { _id: 'Bangalore', total_orders: 1, average_order_price: 12000 },
+  { _id: 'Mumbai', total_orders: 2, average_order_price: 50000 },
+  { _id: 'Delhi', total_orders: 2, average_order_price: 19750 }
+]
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce> db.orders.aggregate([
+|   {
+|     $group: {
+|       _id: "$status",
+|       total_orders: { $sum: 1 }
+|     }
+|   },
+|   {
+|     $match: {
+|       total_orders: { $gt: 1 }
+|     }
+|   }
+| ])
+[ { _id: 'delivered', total_orders: 3 } ]
+Atlas atlas-dorq3b-shard-0 [primary] ecommerce>

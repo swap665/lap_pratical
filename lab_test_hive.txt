@@ -1,0 +1,325 @@
+https://aws.amazon.com/amazon-linux-ami/2018.03-release-notes/
+49 package(s) needed for security, out of 74 available
+Run "sudo yum update" to apply all updates.
+
+EEEEEEEEEEEEEEEEEEEE MMMMMMMM           MMMMMMMM RRRRRRRRRRRRRRR
+E::::::::::::::::::E M:::::::M         M:::::::M R::::::::::::::R
+EE:::::EEEEEEEEE:::E M::::::::M       M::::::::M R:::::RRRRRR:::::R
+  E::::E       EEEEE M:::::::::M     M:::::::::M RR::::R      R::::R
+  E::::E             M::::::M:::M   M:::M::::::M   R:::R      R::::R
+  E:::::EEEEEEEEEE   M:::::M M:::M M:::M M:::::M   R:::RRRRRR:::::R
+  E::::::::::::::E   M:::::M  M:::M:::M  M:::::M   R:::::::::::RR
+  E:::::EEEEEEEEEE   M:::::M   M:::::M   M:::::M   R:::RRRRRR::::R
+  E::::E             M:::::M    M:::M    M:::::M   R:::R      R::::R
+  E::::E       EEEEE M:::::M     MMM     M:::::M   R:::R      R::::R
+EE:::::EEEEEEEE::::E M:::::M             M:::::M   R:::R      R::::R
+E::::::::::::::::::E M:::::M             M:::::M RR::::R      R::::R
+EEEEEEEEEEEEEEEEEEEE MMMMMMM             MMMMMMM RRRRRRR      RRRRRR
+
+[hadoop@ip-172-31-31-227 ~]$ hdfs dfs -put Crimes_-_2022_20260507 /user/hadoop/
+put: `Crimes_-_2022_20260507': No such file or directory
+[hadoop@ip-172-31-31-227 ~]$ hdfs dfs -put Crimes_-_2022_20260507.csv /user/hadoop/
+[hadoop@ip-172-31-31-227 ~]$ hive
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: false
+hive> CREATE EXTERNAL TABLE crimes_raw (
+    >     crime_id DOUBLE,
+    >     case_number STRING,
+    >     crime_date STRING,
+    >     block STRING,
+    >     primary_type STRING,
+    >     description STRING,
+    >     location_desc STRING,
+    >     arrest STRING,
+    >     domestic STRING,
+    >     beat DOUBLE,
+    >     district DOUBLE,
+    >     ward DOUBLE,
+    >     community_area DOUBLE,
+    >     crime_year DOUBLE,
+    >     latitude DOUBLE,
+    >     longitude DOUBLE
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE
+    > LOCATION '/user/hadoop/';
+OK
+Time taken: 1.614 seconds
+hive> select * from crimes_raw limit 5;
+OK
+NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL   NULL     NULL    NULL    NULL    NULL    NULL
+NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL   NULL     NULL    NULL    NULL    NULL    NULL
+NULL    org/apache/tez/dag/api/TaskSpecBuilder.class XYpe }m m7I ѢQE  ԋ NULL   NULL     NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL   NULL     NULL    NULL
+NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL   NULL     NULL    NULL    NULL    NULL    NULL
+NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL   NULL     NULL    NULL    NULL    NULL    NULL
+Time taken: 2.619 seconds, Fetched: 5 row(s)
+hive> select * from crimes_raw limit 5;
+OK
+NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL   NULL     NULL    NULL    NULL    NULL    NULL
+NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL   NULL     NULL    NULL    NULL    NULL    NULL
+NULL    org/apache/tez/dag/api/TaskSpecBuilder.class XYpe }m m7I ѢQE  ԋ NULL   NULL     NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL   NULL     NULL    NULL
+NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL   NULL     NULL    NULL    NULL    NULL    NULL
+NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL    NULL   NULL     NULL    NULL    NULL    NULL    NULL
+Time taken: 0.393 seconds, Fetched: 5 row(s)
+hive> CREATE EXTERNAL TABLE crimes
+    >  (
+    >     crime_id DOUBLE,
+    >     case_number STRING,
+    >     crime_date STRING,
+    >     block STRING,
+    >     primary_type STRING,
+    >     description STRING,
+    >     location_desc STRING,
+    >     arrest STRING,
+    >     domestic STRING,
+    >     beat DOUBLE,
+    >     district DOUBLE,
+    >     ward DOUBLE,
+    >     community_area DOUBLE,
+    >     crime_year DOUBLE,
+    >     latitude DOUBLE,
+    >     longitude DOUBLE
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE
+    > LOCATION '/user/hive/warehouse/';
+OK
+Time taken: 0.075 seconds
+hive> select * from crimes limit 5;
+OK
+NULL    "Case Number"   "Date"  "Block" "IUCR"  "Primary Type"  "Description"  "Location Description"   "Arrest"        NULL    NULL    NULL    NULL    NULL   NULL     NULL
+NULL    "JG202134"      "12/31/2022 11:55:00 PM"        "055XX W ADAMS ST"     "1477"   "WEAPONS VIOLATION"     "RECKLESS FIREARM DISCHARGE"    "RESIDENCE - YARD (FRONT / BACK)"       "false" NULL    NULL    NULL    NULL    NULL    NULL   NULL
+NULL    "JG100016"      "12/31/2022 11:50:00 PM"        "014XX W LUNT AVE"     "0910"   "MOTOR VEHICLE THEFT"   "AUTOMOBILE"    "ALLEY" "false" NULL    NULL   NULL     NULL    NULL    NULL    NULL
+NULL    "JG100085"      "12/31/2022 11:50:00 PM"        "055XX W WASHINGTON BLVD"       "0486"  "BATTERY"       "DOMESTIC BATTERY SIMPLE"       "APARTMENT"    "false"  NULL    NULL    NULL    NULL    NULL    NULL    NULL
+NULL    "JG100005"      "12/31/2022 11:47:00 PM"        "091XX S LAFLIN ST"    "143A"   "WEAPONS VIOLATION"     "UNLAWFUL POSSESSION - HANDGUN" "APARTMENT"    "true"   NULL    NULL    NULL    NULL    NULL    NULL    NULL
+Time taken: 0.338 seconds, Fetched: 5 row(s)
+hive> CREATE EXTERNAL TABLE crimes_r (
+    >     crime_id INT,
+    >     case_number STRING,
+    >     crime_date STRING,
+    >     block STRING,
+    >     primary_type STRING,
+    >     description STRING,
+    >     location_desc STRING,
+    >     arrest STRING,
+    >     domestic STRING,
+    >     beat INT,
+    >     district INT,
+    >     ward INT,
+    >     community_area INT,
+    >     crime_year INT,
+    >     latitude DOUBLE,
+    >     longitude DOUBLE
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE
+    > LOCATION '/user/hive/warehouse/';
+OK
+Time taken: 0.12 seconds
+hive> Select * from crimes_r limit 5;
+OK
+NULL    "Case Number"   "Date"  "Block" "IUCR"  "Primary Type"  "Description"  "Location Description"   "Arrest"        NULL    NULL    NULL    NULL    NULL   NULL     NULL
+NULL    "JG202134"      "12/31/2022 11:55:00 PM"        "055XX W ADAMS ST"     "1477"   "WEAPONS VIOLATION"     "RECKLESS FIREARM DISCHARGE"    "RESIDENCE - YARD (FRONT / BACK)"       "false" NULL    NULL    NULL    NULL    NULL    NULL   NULL
+NULL    "JG100016"      "12/31/2022 11:50:00 PM"        "014XX W LUNT AVE"     "0910"   "MOTOR VEHICLE THEFT"   "AUTOMOBILE"    "ALLEY" "false" NULL    NULL   NULL     NULL    NULL    NULL    NULL
+NULL    "JG100085"      "12/31/2022 11:50:00 PM"        "055XX W WASHINGTON BLVD"       "0486"  "BATTERY"       "DOMESTIC BATTERY SIMPLE"       "APARTMENT"    "false"  NULL    NULL    NULL    NULL    NULL    NULL    NULL
+NULL    "JG100005"      "12/31/2022 11:47:00 PM"        "091XX S LAFLIN ST"    "143A"   "WEAPONS VIOLATION"     "UNLAWFUL POSSESSION - HANDGUN" "APARTMENT"    "true"   NULL    NULL    NULL    NULL    NULL    NULL    NULL
+Time taken: 0.217 seconds, Fetched: 5 row(s)
+hive> CREATE TABLE crimes_partitioned (
+    >     crime_id INT,
+    >     case_number STRING,
+    >     crime_date STRING,
+    >     block STRING,
+    >     primary_type STRING,
+    >     description STRING,
+    >     location_desc STRING,
+    >     arrest STRING,
+    >     domestic STRING,
+    >     beat INT,
+    >     district INT,
+    >     ward INT,
+    >     community_area INT,
+    >     latitude INT,
+    >     longitude INT
+    > )
+    > PARTITIONED BY (crime_year INT)
+    > CLUSTERED BY (district) INTO 4 BUCKETS
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE;
+OK
+Time taken: 0.326 seconds
+hive> SET hive.exec.dynamic.partition = true;
+hive> SET hive.exec.dynamic.partition.mode = nonstrict;
+hive>
+    > INSERT INTO TABLE crimes_partitioned
+    > PARTITION (crime_year)
+    > SELECT
+    >     crime_id,
+    >     case_number,
+    >     crime_date,
+    >     block,
+    >     primary_type,
+    >     description,
+    >     location_desc,
+    >     arrest,
+    >     domestic,
+    >     beat,
+    >     district,
+    >     ward,
+    >     community_area,
+    >     latitude,
+    >     longitude,
+    >     crime_year
+    > FROM crimes;
+Query ID = hadoop_20260509071046_f64e38b8-af19-47c3-ab91-113630ed7b8f
+Total jobs = 1
+Launching Job 1 out of 1
+Tez session was closed. Reopening...
+Session re-established.
+Status: Running (Executing on YARN cluster with App id application_1778305453356_0002)
+
+Map 1: 0/2      Reducer 2: 0/1
+Map 1: 0/2      Reducer 2: 0/1
+Map 1: 0(+1)/2  Reducer 2: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1
+Map 1: 1(+1)/2  Reducer 2: 0/1
+Map 1: 1(+1)/2  Reducer 2: 0(+1)/1
+Map 1: 1(+1)/2  Reducer 2: 0(+1)/1
+Map 1: 2/2      Reducer 2: 0(+1)/1
+Map 1: 2/2      Reducer 2: 0(+1)/1
+Map 1: 2/2      Reducer 2: 1/1
+Loading data to table default.crimes_partitioned partition (crime_year=null)
+
+
+         Time taken to load dynamic partitions: 0.532 seconds
+         Time taken for adding to write entity : 0.002 seconds
+OK
+Time taken: 34.023 seconds
+hive> SELECT COUNT(*) AS total_crime_records
+    > FROM crimes;
+Query ID = hadoop_20260509071721_23e1c878-7abc-4e0e-8405-3f9b97efd07f
+Total jobs = 1
+Launching Job 1 out of 1
+Tez session was closed. Reopening...
+Session re-established.
+Status: Running (Executing on YARN cluster with App id application_1778305453356_0003)
+
+Map 1: 0/2      Reducer 2: 0/1
+Map 1: 0/2      Reducer 2: 0/1
+Map 1: 0(+1)/2  Reducer 2: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1
+Map 1: 1(+1)/2  Reducer 2: 0/1
+Map 1: 1(+1)/2  Reducer 2: 0(+1)/1
+Map 1: 2/2      Reducer 2: 0(+1)/1
+Map 1: 2/2      Reducer 2: 1/1
+OK
+480132
+Time taken: 21.033 seconds, Fetched: 1 row(s)
+hive> SELECT primary_type,
+    >        COUNT(*) AS crime_count
+    > FROM crimes
+    > GROUP BY primary_type
+    > ORDER BY crime_count DESC
+    > LIMIT 5;
+Query ID = hadoop_20260509071750_a2555a90-0d70-41a7-8d7b-4dcbeb44bbc8
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778305453356_0003)
+
+Map 1: 0(+1)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 1(+1)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 2/2      Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 2/2      Reducer 2: 0(+1)/1      Reducer 3: 0/1
+Map 1: 2/2      Reducer 2: 1/1  Reducer 3: 0(+1)/1
+Map 1: 2/2      Reducer 2: 1/1  Reducer 3: 1/1
+OK
+"0810"  40228
+"0820"  37778
+"0486"  37398
+"0910"  34320
+"1320"  28476
+Time taken: 6.179 seconds, Fetched: 5 row(s)
+hive> SELECT crime_year,
+    >        COUNT(*) AS total_crimes
+    > FROM crimes
+    > GROUP BY crime_year
+    > ORDER BY crime_year ASC;
+Query ID = hadoop_20260509071808_b4e84369-58de-44f7-b6b6-a77dc902108c
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778305453356_0003)
+
+Map 1: 0/2      Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0/2      Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0(+1)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 1(+1)/2  Reducer 2: 0(+1)/1      Reducer 3: 0/1
+Map 1: 2/2      Reducer 2: 0(+1)/1      Reducer 3: 0/1
+Map 1: 2/2      Reducer 2: 1/1  Reducer 3: 0(+1)/1
+Map 1: 2/2      Reducer 2: 1/1  Reducer 3: 1/1
+OK
+NULL    480132
+Time taken: 13.147 seconds, Fetched: 1 row(s)
+hive> SELECT primary_type,
+    >        COUNT(*) AS total_arrests
+    > FROM crimes
+    > WHERE arrest = 'true'
+    > GROUP BY primary_type
+    > HAVING COUNT(*) > 500
+    > ORDER BY total_arrests DESC;
+Query ID = hadoop_20260509071836_71491595-d3bb-4aa7-8a8b-9a0023ad01a2
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778305453356_0003)
+
+Map 1: 0/2      Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0/2      Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 1(+1)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 1(+1)/2  Reducer 2: 0(+1)/1      Reducer 3: 0/1
+Map 1: 2/2      Reducer 2: 0(+1)/1      Reducer 3: 0/1
+Map 1: 2/2      Reducer 2: 1/1  Reducer 3: 0(+1)/1
+Map 1: 2/2      Reducer 2: 1/1  Reducer 3: 1/1
+OK
+Time taken: 11.72 seconds
+hive> SELECT *
+    > FROM crimes_partitioned
+    > WHERE crime_year = 2020;
+OK
+Time taken: 0.606 seconds
+hive> SELECT *
+    > FROM crimes_partitioned
+    > WHERE crime_year = 2020;
+OK
+Time taken: 0.181 seconds
+hive> SELECT district,
+    >        COUNT(*) AS domestic_crime_count
+    > FROM crimes
+    > WHERE domestic = 'true'
+    > GROUP BY district
+    > ORDER BY domestic_crime_count DESC;
+Query ID = hadoop_20260509071921_f338f92a-4d9a-4327-a18a-c13d13f1b0df
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1778305453356_0003)
+
+Map 1: 0/2      Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0/2      Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 0(+2)/2  Reducer 2: 0/1  Reducer 3: 0/1
+Map 1: 1(+1)/2  Reducer 2: 0(+1)/1      Reducer 3: 0/1
+Map 1: 2/2      Reducer 2: 0(+1)/1      Reducer 3: 0/1
+Map 1: 2/2      Reducer 2: 1/1  Reducer 3: 0(+1)/1
+Map 1: 2/2      Reducer 2: 1/1  Reducer 3: 1/1
+OK
+Time taken: 12.416 seconds
+hive>
